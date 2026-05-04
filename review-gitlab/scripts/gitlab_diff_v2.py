@@ -3,6 +3,8 @@ import os
 
 import requests
 
+GITLAB_TOKEN = 'TOKEN'
+
 
 def get_gitlab_mr_diff(gitlab_url, project_path, mr_iid, private_token):
     """
@@ -133,7 +135,7 @@ if __name__ == "__main__":
     # Используем токен из аргументов, если он предоставлен, иначе запрашиваем
     gitlab_private_token = args.token
     if not gitlab_private_token:
-        gitlab_private_token = "glpat-Hqj11pyiKGzdTNR24oFg8286MQp1OjFuCA.01.0y0psu1jy"
+        gitlab_private_token = GITLAB_TOKEN
 
     if not gitlab_private_token:
         print("Error: GitLab private token is required.")
@@ -146,4 +148,7 @@ if __name__ == "__main__":
         mr_info = get_gitlab_mr_info(
             gitlab_url, project_path, mr_iid, gitlab_private_token
         )
-        print(f"Target branch: {mr_info.get('target_branch')}")
+        if mr_info == None:
+            print("Target branch: is none")
+        else:
+            print(f"Target branch: {mr_info.get('target_branch')}")
