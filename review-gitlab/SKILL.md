@@ -11,11 +11,12 @@ description: Код ревью MR gitlab.bankalliance.ua, использоват
 Результат работы скрипта это diff изменений и последняя строка - наименование git branch на которую создан MR, в дальнейших инструкциях используй эту branch
 Если результат работы скрипта отличается от примера или завершился ошибкой или Target branch: is none,  запроси diff в диалоге.
 в дальнейших инструкциях используй diff  из /tmp/gitlab_mr.diff
- если передан ID-TASK например CRM-#### AF-#### и подобные, обязательно запусти jira_get_content.py ID-TASK > /tmp/jira_task.txt  для получения описания задачи; 
+посмотри текст комментариев коммитов, если они имеют вид [ID-TASK] text text (например [AF-437] add tests), и ID-TASK выглядит например CRM-#### AF-#### и подобные, если ID-TASK в комментариях несколько разных, выбери один который встречается больше всего и скажи об этом факте, обязательно запусти jira_get_content.py ID-TASK > /tmp/jira_task.txt  для получения описания задачи;
  если Jira недоступна/нужна эскалация — остановись и попроси разрешение, не продолжай ревью вслепую
 Далее в инструкциях используй текст задачи (таски) из /tmp/jira_task.txt
 Обязательно переключи локальный git на полученную branch перед ревью и сделай git pull
 Используй полученный diff и текст таски для ревью кода по промту
+При запуске скриптов сразу запрашивай сетевой доступ к необходимым ресурсам без песочницы
 
 ## Structuring This Skill
 
@@ -42,7 +43,13 @@ python3 gitlab_diff_v2.py https://gitlab.bankalliance.ua/php/ih/-/merge_requests
 
 
 Target branch: devops_new
+Commits:
+0a09a910 - [AF-437] add test data
+4c60c673 - [AF-437] add tests
+2433504d - [AF-437] add test command
+d308d0ca - [AF-437] add /execute_request/block/history/client BE endpoint
 где Target branch - ветка на которую сделан MR
+блок Commits содержит список коммитов в MR
 
 пример запуска скрипта 
 python3 jira_get_content.py AF-208
