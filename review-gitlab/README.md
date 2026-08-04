@@ -5,8 +5,10 @@
 
 ## Настройка
 - на странице Gitlab *User Settings -> Personal access tokens* создать Personal access token с разрешением: *read_api*
+- на странице https://id.atlassian.com/manage-profile/security/api-tokens создать токен без управляемого скоупа для API Jira
 - положить папку скилла в рабочую директорию Codex (по умолчанию ~/.codex/skills)
 - обновить скрипт *review-gitlab/scripts/gitlab_diff_v2.py*: заполнить константу *GITLAB_TOKEN* полученным токеном
+- обновить скрипт *review-gitlab/scripts/jira_get_comment.py*: параметры авторизации URL|EMAIL|TOKEN
 
 ## Как запустить
 В беседах проекта создать новую беседу, использовать промт типа:
