@@ -4,9 +4,9 @@ import json
 import requests
 from requests.auth import HTTPBasicAuth
 
-EMAIL = "vpopov@alliancedigital.tech"
-API_TOKEN = "ATATT3xFfGF0uEDkYCzMh_UwQWYvWmqeP2qrdy8quQ5elEePXWi1dfxjBKDiaiUecKfbPWHhdA1NxhgAzx1rPtccKAFCcuc0hI1_OYlRDo0vwarS8_wzqfXOskrxPcsIgeprSV-uAAEUrGlv6hOs9rfarLpKt-7QXb3eaJJWS5ouEkhFWdfa5XQ=01331715"
-JIRA_URL = "https://alliancedigital.atlassian.net"
+EMAIL = "EMAIL"
+API_TOKEN = "TOKEN"
+JIRA_URL = "HOST"
 
 def getText(description):
     def extract_text_from_content(content):
