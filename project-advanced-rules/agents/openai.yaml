@@ -1,0 +1,7 @@
+interface:
+  display_name: "Project Advanced Rules"
+  short_description: "Загружает правила ревью текущего проекта"
+  default_prompt: "Используй $project-advanced-rules, чтобы загрузить правила ревью текущего проекта."
+
+policy:
+  allow_implicit_invocation: false
